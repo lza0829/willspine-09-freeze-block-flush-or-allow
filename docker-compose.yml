@@ -1,0 +1,14 @@
+name: willspine
+
+services:
+  api:
+    build: ./backend
+    ports: ["13700:13700"]
+    environment:
+      WILLSPINE_DB: /data/willspine.db
+    volumes:
+      - ./data:/data
+  web:
+    build: ./frontend
+    ports: ["8700:80"]
+    depends_on: [api]
