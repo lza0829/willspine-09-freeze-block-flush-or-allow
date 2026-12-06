@@ -26,6 +26,25 @@ def db():
         conn.close()
 
 
+def _has_column(conn: sqlite3.Connection, table: str, column: str) -> bool:
+    return any(r["name"] == column for r in conn.execute(f"PRAGMA table_info({table})").fetchall())
+
+
+def migrate(conn: sqlite3.Connection) -> None:
+    """Idempotent column upgrades for the 冻结冲投深度口径 feature."""
+    if not _has_column(conn, "devices", "freeze"):
+        conn.execute("ALTER TABLE devices ADD COLUMN freeze TEXT NOT NULL DEFAULT '否'")
+    if not _has_column(conn, "devices", "freeze_depth"):
+        conn.execute("ALTER TABLE devices ADD COLUMN freeze_depth TEXT NOT NULL DEFAULT '全拒冲'")
+    if not _has_column(conn, "devices", "freeze_epoch"):
+        conn.execute("ALTER TABLE devices ADD COLUMN freeze_epoch INTEGER NOT NULL DEFAULT 0")
+    if not _has_column(conn, "deliveries", "born_epoch"):
+        # 投递入廊时所挂的冻结轮次：0 表示从未在冻结期出生；
+        # 与 devices.freeze_epoch（每次 否->是 自增）对照即可判定
+        # 「冻结前已待投」还是「冻结期新异常」。
+        conn.execute("ALTER TABLE deliveries ADD COLUMN born_epoch INTEGER NOT NULL DEFAULT 0")
+
+
 def init_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(
         """
@@ -105,3 +124,4 @@ def init_schema(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    migrate(conn)

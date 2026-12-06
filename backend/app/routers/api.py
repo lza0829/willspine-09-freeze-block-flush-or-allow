@@ -39,10 +39,12 @@ class ReconnectIn(BaseModel):
 
 
 class PolicyIn(BaseModel):
+    端ID: int = 1
     TTL秒: int | None = None
     自动投递: str | None = None
     重连作废: str | None = None
     冻结: str | None = None
+    冻结深度: str | None = None
 
 
 class HalfStartIn(BaseModel):
@@ -101,6 +103,11 @@ def deliveries(端ID: int | None = None):
     return {"列表": S.list_deliveries(端ID)}
 
 
+@router.get("/投递廊/资格")
+def flush_eligibility(投递ID: int):
+    return S.flush_eligibility(投递ID)
+
+
 @router.post("/投递廊/冲")
 def flush(body: FlushIn):
     return S.flush_delivery(body.投递ID)
@@ -122,17 +129,19 @@ def reconnect(body: ReconnectIn):
 
 
 @router.get("/规钉页")
-def policy_get():
-    return S.get_policy()
+def policy_get(端ID: int = 1):
+    return S.get_policy(端ID)
 
 
 @router.post("/规钉页")
 def policy_set(body: PolicyIn):
     return S.set_policy(
+        端ID=body.端ID,
         ttl_sec=body.TTL秒,
         auto_fire=body.自动投递,
         void_on_reconnect=body.重连作废,
         freeze=body.冻结,
+        freeze_depth=body.冻结深度,
     )
 
 

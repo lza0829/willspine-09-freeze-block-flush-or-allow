@@ -59,10 +59,24 @@ export function formatResult(data) {
     lines.push(`半投 ${data.id} · ${data.target} · ${data.state}`);
   } else if (data.id != null && data.projection != null) {
     lines.push(`投影 ${data.id} · ${data.kind} · ${data.projection}`);
+  } else if (data["裁决"] != null && data["投递ID"] != null) {
+    // 「说明」已在函数开头按通用字段输出，这里不再重复。
+    lines.push(`投递 ${data["投递ID"]} · 状态 ${data["当前状态"] || "-"}`);
+    lines.push(`冻结开闭：${data["冻结"]}　深度档：${data["深度档"]}　轮次 ${data["冻结轮次"]}/${data["出生轮次"]}`);
+    lines.push(`入廊阶段：${data["入廊阶段"]}`);
+    lines.push(`冲投资格：${data["可冲"] ? "可冲" : "不可冲"}（${data["裁决"]}）`);
+    return lines.join("\n");
   } else if (data.id != null && data.ttl_sec != null) {
     lines.push(
-      `规钉已存 · TTL ${data.ttl_sec}秒 · 自动投递 ${data.auto_fire} · 重连作废 ${data.void_on_reconnect} · 冻结 ${data.freeze}`
+      `规钉已存 · TTL ${data.ttl_sec}秒 · 自动投递 ${data.auto_fire} · 重连作废 ${data.void_on_reconnect}`
     );
+    if (data.freeze_depth != null) {
+      lines.push(
+        `端${data.端ID || 1}${data.端名 ? "·" + data.端名 : ""}：冻结开闭 ${data.freeze} · 冻结冲投深度 ${data.freeze_depth} · 冻结轮次 ${data.freeze_epoch ?? 0}`
+      );
+    } else {
+      lines.push(`冻结 ${data.freeze}`);
+    }
   }
 
   if (!lines.length) {

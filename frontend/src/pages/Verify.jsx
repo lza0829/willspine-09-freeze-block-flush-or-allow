@@ -28,8 +28,11 @@ export default function Verify() {
       {data && (
         <div className="kpi">
           <div className="cell"><div className="n">{data.在线}</div><div className="l">在线</div></div>
-          <div className="cell"><div className="n">{data.在途}</div><div className="l">在途</div></div>
+          <div className="cell"><div className="n">{data.在途}</div><div className="l">在途（待投+半投）</div></div>
           <div className="cell"><div className="n">{data.收条数}</div><div className="l">收条数</div></div>
+          <div className="cell"><div className="n" style={{ fontSize: 20 }}>{data.冻结 ?? "-"}</div><div className="l">冻结开闭（端{did}）</div></div>
+          <div className="cell"><div className="n" style={{ fontSize: 18 }}>{data.深度档 ?? "-"}</div><div className="l">冻结冲投深度档</div></div>
+          <div className="cell"><div className="n">{data.冻结期新异常待投 ?? 0}</div><div className="l">冻结期新异常仍待投</div></div>
           <div className="cell"><div className="n" style={{ fontSize: 16 }}>{data.实测}</div><div className="l">实测串</div></div>
         </div>
       )}

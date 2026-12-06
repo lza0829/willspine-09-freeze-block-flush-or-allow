@@ -1,0 +1,292 @@
+{
+  "time": "2026-12-06T00:31:06.580Z",
+  "base": "http://127.0.0.1:5173",
+  "checks": [
+    {
+      "name": "规钉页两格旁读：冻结开闭=是",
+      "ok": true,
+      "detail": "read-freeze=\"是\""
+    },
+    {
+      "name": "规钉页两格旁读：深度档=全拒冲",
+      "ok": true,
+      "detail": "read-depth=\"全拒冲\""
+    },
+    {
+      "name": "规钉页轮次格=2（证据库终态）",
+      "ok": true,
+      "detail": "epoch=\"2\""
+    },
+    {
+      "name": "两格为独立 DOM 单元格",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "冻结高亮格 is-frozen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两张独立卡片（全局/冻结窗/深度=三卡）",
+      "ok": true,
+      "detail": "cards=3"
+    },
+    {
+      "name": "深度档两个单选项（全拒冲/待投可冲）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改冻结草稿出现 dirty 提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改深度草稿出现 dirty 提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "深度草稿选中态=待投可冲（未保存）",
+      "ok": true,
+      "detail": "待投可冲"
+    },
+    {
+      "name": "未保存退出后冻结旁读退回服务器值=是",
+      "ok": true,
+      "detail": "是"
+    },
+    {
+      "name": "未保存退出后深度旁读退回服务器值=全拒冲",
+      "ok": true,
+      "detail": "全拒冲"
+    },
+    {
+      "name": "重进后冻结下拉草稿回显服务器值=是",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重进后深度单选回显服务器值=全拒冲",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存深度 POST /api/规钉页 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "保存待投可冲后旁读立即反转",
+      "ok": true,
+      "detail": "待投可冲"
+    },
+    {
+      "name": "只存深度不动冻结开闭（仍是是）",
+      "ok": true,
+      "detail": "是"
+    },
+    {
+      "name": "保存回显含端1冻结/深度行",
+      "ok": true,
+      "detail": "规钉已存 · TTL 300秒 · 自动投递 是 · 重连作废 否 | 端1·边端甲：冻结开闭 是 · 冻结冲投深度 待投可冲 · 冻结轮次 2"
+    },
+    {
+      "name": "API 持久化：depth=待投可冲 且 freeze_epoch 仍=2（深度卡不碰轮次）",
+      "ok": true,
+      "detail": "{\"f\":\"是\",\"d\":\"待投可冲\",\"e\":2}"
+    },
+    {
+      "name": "拨回全拒冲已持久化，冻结仍=是/e2",
+      "ok": true,
+      "detail": "{\"f\":\"是\",\"d\":\"全拒冲\",\"e\":2}"
+    },
+    {
+      "name": "规钉页切到端2：冻结=否（乙不受甲冻结影响）",
+      "ok": true,
+      "detail": "否"
+    },
+    {
+      "name": "端2深度默认全拒冲、轮次0",
+      "ok": true,
+      "detail": "全拒冲/e0"
+    },
+    {
+      "name": "端2冻结格无 is-frozen 高亮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "投递廊端1列表含 d-frz-pend 单号行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "投递廊端1列表含 frz-pend-pack2 单号行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "投递廊端1列表含 sess-frz-new 新异常行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "阶段标签渲染（冻前待投/常态 class）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "待投筛选有行且含 sess-frz-new(D7)",
+      "ok": true,
+      "detail": "rows=1; 7\t8\t9\tfrz/sess-frz-new\t待投\t冻前待投\t异常断开\t2026-12-06T00:00:35Z"
+    },
+    {
+      "name": "待投筛选下 d-frz-pend 已成功件不在其中（终态），D7=7 在列",
+      "ok": true,
+      "detail": "pendingIds=7"
+    },
+    {
+      "name": "资格旁读 D7：不可冲",
+      "ok": true,
+      "detail": "说明：规钉深度=全拒冲：端1冻结窗开启期间，投递7（主题frz/sess-frz-new，阶段冻前待投）一律拒冲，不得新增收条 | 投递 7 · 状态 待投 | 冻结开闭：是　深度档：全拒冲　轮次 2/1 | 入廊阶段：冻前待投 | 冲投资格：不可冲（冻结全拒拦截）"
+    },
+    {
+      "name": "资格旁读 D7：裁决=冻结全拒拦截且带深度/轮次/阶段",
+      "ok": true,
+      "detail": "说明：规钉深度=全拒冲：端1冻结窗开启期间，投递7（主题frz/sess-frz-new，阶段冻前待投）一律拒冲，不得新增收条 | 投递 7 · 状态 待投 | 冻结开闭：是　深度档：全拒冲　轮次 2/1 | 入廊阶段：冻前待投 | 冲投资格：不可冲（冻结全拒拦截）"
+    },
+    {
+      "name": "资格旁读已投 D4：状态已投/不可冲（无副作用）",
+      "ok": true,
+      "detail": "说明：投递4当前状态为已投，仅待投可冲 | 投递 4 · 状态 已投 | 冻结开闭：是　深度档：全拒冲　轮次 2/0 | 入廊阶段：冻前待投 | 冲投资格：不可冲（状态不可投）"
+    },
+    {
+      "name": "投递廊切端2：可见 unfrz-eth 对照袋",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "端2待投筛选含未冻结对照袋 D3",
+      "ok": true,
+      "detail": "3\t4\t5\tfrz/unfrz-eth\t待投\t常态\t异常断开\t2026-12-06T00:00:30Z"
+    },
+    {
+      "name": "端2全部含两笔已成功对照袋 D5/D6（各落收条）",
+      "ok": true,
+      "detail": "rows=3"
+    },
+    {
+      "name": "事件读页首统计：端1有 4 条冻结拦截",
+      "ok": true,
+      "detail": "附着、离线、入廊、投递、规钉变更等流水。冻结期冲投被裁决拦下时会独立落「冻结拦截」事件， 明细带深度档、入廊阶段与轮次，可与普通「冲投失败」（如对已投件再冲）直接区分。 当前端 1 最近流水里有 4 条冻结拦截。"
+    },
+    {
+      "name": "种类筛选=冻结拦截：恰好 4 行且全部 row-block 高亮",
+      "ok": true,
+      "detail": "n=4"
+    },
+    {
+      "name": "拦截明细含裁决码 冻结全拒拦截（D19/D47/D48）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拦截明细含裁决码 冻结新异常拦截（D30/sess-frz-new）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拦截明细带 深度档/阶段/轮次 审计字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拦截行渲染 tag-block 徽章",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "冲投失败筛选有 1 条普通失败且 row-fail/tag-fail",
+      "ok": true,
+      "detail": "20\t冲投失败\t投递1（主题frz/d-frz-pend）状态=已投，非待投不可冲\t2026-12-06T00:00:33Z"
+    },
+    {
+      "name": "普通冲投失败明细不含冻结裁决字样（可区分）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "事件读切端2：可见 unfrz-eth 相关流水",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "端2无冻结拦截事件（对照端未冻结）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "互证屏端1 KPI 含 冻结=是 / 深度档=全拒冲 / 轮次2",
+      "ok": true,
+      "detail": "3 | 在线 | 1 | 在途（待投+半投） | 5 | 收条数 | 是 | 冻结开闭（端1） | 全拒冲 | 冻结冲投深度档 | 0 | 冻结期新异常仍待投 | 在线3/在途1/收条5 | 实测串"
+    },
+    {
+      "name": "互证屏端1 收条数=5、在途=1（D7）",
+      "ok": true,
+      "detail": "3 | 在线 | 1 | 在途（待投+半投） | 5 | 收条数 | 是 | 冻结开闭（端1） | 全拒冲 | 冻结冲投深度档 | 0 | 冻结期新异常仍待投 | 在线3/在途1/收条5 | 实测串"
+    },
+    {
+      "name": "互证屏切端2：冻结=否、深度=全拒冲、标签端2",
+      "ok": true,
+      "detail": "freeze=否 depth=全拒冲 label=冻结开闭（端2）"
+    },
+    {
+      "name": "端签页列出 边端甲/乙/丙",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "收条栏端1有 5 张收条（D1/D2/D4/D8/D9 各一）",
+      "ok": true,
+      "detail": "deliveryIds=2,9,8,4,1"
+    },
+    {
+      "name": "收条投递ID集合={1,2,4,8,9}（d-frz-pend 1/4/9 + pack2 2/8）",
+      "ok": true,
+      "detail": "2,9,8,4,1"
+    },
+    {
+      "name": "收条栏端2有 2 张 unfrz-eth 对照收条（投递5/6）",
+      "ok": true,
+      "detail": "deliveryIds=6,5"
+    }
+  ],
+  "shots": [
+    "01-policy-readout-quanju.png",
+    "02-policy-drafts-unsaved.png",
+    "03-policy-depth-pending-saved.png",
+    "04-policy-depth-restored.png",
+    "05-policy-device2-unfrozen.png",
+    "06-deliveries-device1-all.png",
+    "07-deliveries-pending-filter.png",
+    "08-deliveries-eligibility-d7.png",
+    "09-deliveries-device2-unfrz-pending.png",
+    "10-deliveries-device2-all.png",
+    "11-events-all.png",
+    "12-events-freeze-block.png",
+    "13-events-flush-fail-contrast.png",
+    "14-events-device2.png",
+    "15-verify-device1.png",
+    "16-verify-device2.png",
+    "17-devices.png",
+    "18-receipts-device1.png",
+    "19-receipts-device2.png",
+    "20-sessions-home.png"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "pass": 52,
+  "fail": 0
+}
